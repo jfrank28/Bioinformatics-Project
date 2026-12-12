@@ -1,0 +1,32 @@
+#!/bin/bash
+#SBATCH --job-name=fastqc
+#SBATCH --nodelist=bioinfo3         # Change this to your actual number!
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=username@marist.edu
+#SBATCH --nodes=1                   # One node per task
+#SBATCH --ntasks=1                  # One task per job
+#SBATCH --cpus-per-task=1          # How many cores to request
+#SBATCH --time=4:00:00             # Time alloted to allow script to run
+#SBATCH -e fastqc.err
+#SBATCH -o fastqc.out
+
+
+# 1 - Load any necessary conda environments
+
+source ~/miniconda3/bin/activate fastqc
+
+
+# 2 - Configure Paths [CHANGE THESE!!!]
+
+R1=/home/bioinfo3/scratch/00_RAW_FILES/YRS_R1.fastq
+R2=/home/bioinfo3/scratch/00_RAW_FILES/YRS_R2.fastq
+OUT_DIR=/home/bioinfo3/scratch/01_QC
+
+
+# 3 - Pipeline
+
+fastqc \
+	$R1 \
+	$R2 \
+	-o $OUT_DIR
+
